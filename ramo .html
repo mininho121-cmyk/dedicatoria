@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ramo Amarillo</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(to bottom, #fff7d1, #fff1a8);
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+    }
+    h1 {
+      color: #d4a017;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+    .bouquet img {
+      max-width: 90%;
+      height: auto;
+      animation: float 4s ease-in-out infinite, glow 3s ease-in-out infinite alternate;
+      border-radius: 20px;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes glow {
+      0% { box-shadow: 0 0 10px rgba(255, 221, 0, 0.3); }
+      100% { box-shadow: 0 0 30px rgba(255, 200, 0, 0.8); }
+    }
+    .dedicatoria {
+      margin-top: 20px;
+      font-size: 1.3em;
+      color: #704214;
+      font-weight: bold;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      background: #f6c400;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    button:hover {
+      background: #e0b000;
+    }
+  </style>
+</head>
+<body>
+  <h1>💛 Un ramo de rosas amarillas para ti 💛</h1>
+  <div class="bouquet">
+    <img src="rosas.png" alt="Ramo de rosas amarillas" />
+  </div>
+  <div class="dedicatoria">Te amo mucho, se que no debi aceptarlo por esa razón lo devolví en la mañana, no quisiera que sigamos asi, quiero mejorar para tener una relación bonita en la que nos amemos y respetemos mutuamente 💛</div>
+  <button onclick="cambiarDedicatoria()">Cambiar dedicatoria</button>
+
+  <script>
+    function cambiarDedicatoria(){
+      const texto = prompt("Escribe tu dedicatoria:");
+      if(texto){
+        document.querySelector(".dedicatoria").textContent = texto;
+      }
+    }
+  </script>
+</body>
+</html>
